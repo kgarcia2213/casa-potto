@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Potto</title>
+<meta name="claude:search" content="Tienda en línea de Casa Potto con carrito de compras: moldes de silicona 3D, de detalles y en plancha, ceras, mechas, fragancias e insumos para jabón, con precios en dólares con ITBMS. El visitante busca y filtra productos, los agrega al cesto con cantidad, tamaño o aroma, elige la sucursal (Avenida B o Costa Verde, La Chorrera) y envía el pedido por WhatsApp. Estilo cálido verde azulado con amarillo cera y coral, como una tienda artesanal tipo e-commerce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf2,#0d2224);--ink:light-dark(#10292b,#f4efe6);--soft:light-dark(#4b5f60,#b9c6c4);
+--teal:#0f5c63;--teal2:#0a4146;--wax:#f2c14e;--coral:#ff6b5a;--card:light-dark(#ffffff,#143234);--line:light-dark(#eadfcd,#244547);--alt:light-dark(#f6ecdc,#0a1b1d);--price:light-dark(#0f5c63,#f2c14e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flame{animation:none!important}#cart,.toast{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;line-height:1.05;margin:0 0 .4em;font-weight:600}
+h2{font-size:clamp(30px,4.5vw,46px)}h3{font-size:19px}
+a{color:inherit}img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);max-width:62ch;font-size:17px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn-c{background:var(--coral);color:#fff}.btn-w{background:#fff;color:var(--teal2)}.btn-t{background:var(--teal);color:#fff}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+nav{position:sticky;top:0;z-index:20;background:var(--teal2);color:#fff;padding:8px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:12px}
+.logo{font-family:Fredoka,sans-serif;font-weight:700;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.logo svg{width:30px;height:30px}
+nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;border-radius:999px;white-space:nowrap;font-weight:600}
+nav ul a:hover{background:rgba(255,255,255,.12)}
+.cart-b{background:var(--wax);color:#10292b;flex:none;padding:8px 16px}
+.cart-b b{background:var(--coral);color:#fff;border-radius:999px;min-width:24px;height:24px;font-size:14px;display:inline-grid;place-items:center;padding:0 6px}
+@media(max-width:720px){nav ul{display:none}.cart-b{margin-left:auto}}
+.hero{background:var(--teal);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(38px,5.6vw,60px);font-weight:700}
+.hero p{font-size:18px;color:#d9ecea;max-width:46ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 clamp(32px,5vw,72px)}
+.hero svg{display:block;width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .cta{margin-bottom:8px}}
+.flame{transform-origin:50% 100%;animation:fl 1.6s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(.9,1.08) rotate(3deg)}}
+.strip{background:var(--wax);color:#10292b;padding:14px max(5vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-weight:700}
+.shop{background:var(--alt)}
+.tabs,.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+.tab{background:var(--card);color:var(--ink);border:2px solid var(--line);flex:none}
+.tab small{opacity:.7;font-size:13px;margin-left:2px}
+.tab[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.chip{background:transparent;color:var(--ink);border:2px solid var(--line);flex:none;font-weight:600;padding:8px 16px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 10px}
+.bar input{flex:1 1 260px;max-width:440px;border-radius:999px;padding-inline:18px}
+.bar select{border-radius:999px}
+.count{color:var(--soft);font-size:15px;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.p{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.p .im{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.p .im svg{width:auto;height:78%}
+.p .im img{width:100%;height:100%;object-fit:cover}
+.p .tag{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.88);color:#10292b;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.p .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.p h3{font-size:18px;margin:0}
+.p small{color:var(--soft);font-size:13.5px;line-height:1.35}
+.p select{min-height:40px;padding:6px 10px;font-size:15px;border-radius:12px}
+.p .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px;padding-top:4px}
+.pr{font-family:Fredoka,sans-serif;font-size:22px;font-weight:600;color:var(--price)}
+.add{background:var(--teal);color:#fff;padding:8px 16px}
+.add.in{background:var(--coral)}
+.more{display:flex;justify-content:center;margin-top:22px}
+.empty{padding:40px 10px;text-align:center;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+.cats{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px;margin-top:24px;counter-reset:s}
+.st{border-top:4px solid var(--wax);padding-top:14px}
+.st h3{display:flex;gap:10px;align-items:center;font-size:21px}
+.st h3::before{counter-increment:s;content:counter(s);background:var(--coral);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none}
+.st p{color:var(--soft);margin:0}
+.tiendas{background:var(--wax);color:#10292b}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:18px}
+.tc{background:#fffaf2;border-radius:22px;padding:20px}.tc p{margin:0}.tc a{font-weight:700}.tc h3{font-size:22px}
+footer{background:#071a1c;color:#cfe3e1;padding:32px max(5vw,16px) 110px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer a{color:#fff}footer .ct{display:grid;gap:4px}
+/* floating bar */
+.fab{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:25;background:var(--coral);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:14px 22px;max-width:calc(100% - 32px);white-space:nowrap}
+.fab[hidden]{display:none}
+/* cart drawer */
+#scrim{position:fixed;inset:0;background:rgba(5,20,22,.5);z-index:30}
+#scrim[hidden]{display:none}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:31;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .25s;box-shadow:-10px 0 40px rgba(0,0,0,.25)}
+#cart.open{transform:none}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--teal2);color:#fff}
+.ch h2{font-size:26px;margin:0}
+.ch button{background:rgba(255,255,255,.14);color:#fff;padding:8px 14px}
+.cb{flex:1;overflow:auto;padding:8px 16px 16px}
+.li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li .th{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.li .th svg{width:80%}.li .th img{width:100%;height:100%;object-fit:cover}
+.li b{display:block;line-height:1.25}.li small{color:var(--soft);font-size:13.5px;display:block}
+.qty{display:flex;align-items:center;gap:4px;justify-content:flex-end}
+.qty button{background:var(--alt);color:var(--ink);width:36px;min-height:36px;padding:0;border:1px solid var(--line)}
+.qty b{min-width:22px;text-align:center}
+.lt{font-family:Fredoka,sans-serif;text-align:right;color:var(--price);font-size:17px;margin-top:4px}
+.form{display:grid;gap:12px;margin-top:16px}
+.form label{font-weight:700;display:grid;gap:5px;font-size:15px}
+.suc{display:grid;gap:8px}
+.suc label{display:flex;gap:10px;align-items:flex-start;font-weight:600;border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:var(--card)}
+.suc label:has(input:checked){border-color:var(--coral)}
+.suc input{min-height:0;width:20px;height:20px;margin-top:2px;accent-color:var(--coral)}
+.suc small{display:block;color:var(--soft);font-weight:400}
+.cf{padding:14px 16px;border-top:1px solid var(--line);background:var(--card);display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font-family:Fredoka,sans-serif;font-size:24px}
+.cf .btn{width:100%}
+.cf .sub{display:flex;gap:10px}.cf .sub button{flex:1;background:var(--alt);color:var(--ink);border:1px solid var(--line)}
+.warn{color:var(--coral);font-weight:700;font-size:14px;min-height:1.2em;margin:0}
+.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-20px);background:#10292b;color:#fff;padding:10px 18px;border-radius:999px;z-index:40;opacity:0;transition:.2s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+ <div class="wrap">
+  <a class="logo" href="#inicio">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="6" width="22" height="6" rx="2" fill="#f2c14e"/><path d="M8 14h24v16a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#fff"/><path d="M8 24h24v6a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#ff6b5a"/></svg>
+   Casa Potto
+  </a>
+  <ul>
+   <li><a href="#tienda">Tienda</a></li>
+   <li><a href="#como">Cómo comprar</a></li>
+   <li><a href="#tiendas">Sucursales</a></li>
+  </ul>
+  <button class="cart-b" type="button" data-open aria-label="Abrir cesto">Cesto <b id="nCart">0</b></button>
+ </div>
+</nav>
+
+<header class="band hero" id="inicio">
+ <div class="wrap">
+  <div>
+   <h1>Todo para crear con tus manos</h1>
+   <p>Moldes de silicona, ceras, mechas, fragancias e insumos para jabón. Arma tu cesto y pídelo por WhatsApp a la sucursal que prefieras.</p>
+   <div class="cta">
+    <a class="btn btn-c" href="#tienda">Ir a la tienda</a>
+    <button class="btn btn-w" type="button" data-open>Ver mi cesto</button>
+   </div>
+  </div>
+  <svg viewBox="0 0 640 440" role="img" aria-label="Estante con potes, envases, un molde de silicona, jabones, una vela encendida y resina epóxica con flores">
+   <defs>
+    <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#bfe9ec" stop-opacity=".85"/><stop offset="1" stop-color="#7cc5cc" stop-opacity=".7"/></linearGradient>
+    <linearGradient id="res" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#47c3d4"/><stop offset="1" stop-color="#1b5e9e"/></linearGradient>
+    <linearGradient id="amb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6b25a"/><stop offset="1" stop-color="#b8601d"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".7"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>
+   </defs>
+   <!-- back wall shapes -->
+   <circle cx="470" cy="150" r="150" fill="#0a4146" opacity=".55"/>
+   <circle cx="180" cy="120" r="90" fill="#13707a" opacity=".5"/>
+   <!-- upper shelf -->
+   <rect x="40" y="196" width="580" height="14" rx="4" fill="#d9a35b"/>
+   <rect x="40" y="208" width="580" height="8" fill="#a5733a"/>
+   <!-- jars on upper shelf -->
+   <g>
+    <ellipse cx="110" cy="196" rx="42" ry="6" fill="#06343a" opacity=".35"/>
+    <rect x="76" y="92" width="68" height="16" rx="5" fill="#f2c14e"/><rect x="76" y="104" width="68" height="4" fill="#c99628"/>
+    <rect x="70" y="110" width="80" height="86" rx="14" fill="url(#g1)"/>
+    <rect x="80" y="118" width="10" height="60" rx="5" fill="#fff" opacity=".6"/>
+    <rect x="96" y="140" width="40" height="22" rx="4" fill="#fff"/><text x="116" y="156" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="11" fill="#0f5c63">POTE</text>
+   </g>
+   <g>
+    <ellipse cx="205" cy="196" rx="30" ry="5" fill="#06343a" opacity=".35"/>
+    <rect x="193" y="88" width="24" height="14" rx="3" fill="#10292b"/>
+    <path d="M196 102h18v10c14 6 18 14 18 26v50a8 8 0 0 1-8 8h-38a8 8 0 0 1-8-8v-50c0-12 4-20 18-26z" fill="url(#amb)"/>
+    <rect x="186" y="138" width="8" height="46" rx="4" fill="#fff" opacity=".35"/>
+    <rect x="190" y="150" width="30" height="20" rx="3" fill="#fffaf2"/><text x="205" y="164" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="9" fill="#b8601d">ENVASE</text>
+   </g>
+   <g>
+    <ellipse cx="290" cy="196" rx="34" ry="5" fill="#06343a" opacity=".35"/>
+    <rect x="260" y="124" width="60" height="12" rx="4" fill="#ff6b5a"/>
+    <rect x="262" y="136" width="56" height="60" rx="10" fill="#fffaf2" opacity=".85"/>
+    <rect x="268" y="142" width="7" height="44" rx="3.5" fill="#fff"/>
+    <rect x="262" y="166" width="56" height="30" rx="10" fill="#f7d7e0"/>
+   </g>
+   <!-- silicone mold -->
+   <g>
+    <ellipse cx="460" cy="196" rx="110" ry="7" fill="#06343a" opacity=".35"/>
+    <rect x="360" y="150" width="200" height="46" rx="12" fill="#ff8fa0"/>
+    <rect x="360" y="150" width="200" height="10" rx="6" fill="#ffb3bf"/>
+    <g fill="#d95c74"><path d="M385 162h30l-4 24h-22z"/><circle cx="452" cy="174" r="13"/><path d="M490 162l14 24h-28z"/><rect x="520" y="162" width="26" height="24" rx="12"/></g>
+    <text x="460" y="144" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="13" fill="#fff">MOLDE DE SILICONA</text>
+   </g>
+   <!-- lower table -->
+   <rect x="0" y="388" width="640" height="52" fill="#0a4146"/>
+   <rect x="0" y="380" width="640" height="12" fill="#f2c14e"/>
+   <!-- soap stack -->
+   <g>
+    <ellipse cx="130" cy="380" rx="80" ry="7" fill="#06343a" opacity=".4"/>
+    <rect x="62" y="336" width="136" height="44" rx="12" fill="#b8e0c8"/><rect x="62" y="336" width="136" height="12" rx="8" fill="#d6f0df"/>
+    <rect x="78" y="296" width="110" height="42" rx="12" fill="#f7d7e0"/><rect x="78" y="296" width="110" height="12" rx="8" fill="#fde9ef"/>
+    <text x="133" y="324" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="14" fill="#b84a66">JABÓN</text>
+    <text x="130" y="366" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="14" fill="#2f7a52">GLICERINA</text>
+    <circle cx="206" cy="292" r="10" fill="#fff" opacity=".55"/><circle cx="222" cy="270" r="6" fill="#fff" opacity=".45"/><circle cx="196" cy="262" r="4" fill="#fff" opacity=".4"/>
+   </g>
+   <!-- candle -->
+   <g>
+    <circle cx="320" cy="250" r="70" fill="url(#glow)"/>
+    <ellipse cx="320" cy="380" rx="56" ry="7" fill="#06343a" opacity=".4"/>
+    <path d="M272 300h96v68a12 12 0 0 1-12 12h-72a12 12 0 0 1-12-12z" fill="#fffaf2"/>
+    <path d="M340 300h28v68a12 12 0 0 1-12 12h-16z" fill="#efe3cc"/>
+    <ellipse cx="320" cy="300" rx="48" ry="9" fill="#f6edda"/>
+    <rect x="272" y="330" width="96" height="18" fill="#f2c14e"/>
+    <rect x="318" y="276" width="4" height="22" rx="2" fill="#10292b"/>
+    <path class="flame" d="M320 236c12 16 14 26 10 36-2 6-8 8-10 8s-8-2-10-8c-4-10-2-20 10-36z" fill="#ffb347"/>
+    <path class="flame" d="M320 254c6 8 7 14 4 19-1 3-3 4-4 4s-3-1-4-4c-3-5-2-11 4-19z" fill="#fff3c4"/>
+   </g>
+   <!-- resin pour -->
+   <g>
+    <ellipse cx="500" cy="380" rx="100" ry="8" fill="#06343a" opacity=".4"/>
+    <ellipse cx="500" cy="368" rx="96" ry="18" fill="#0d3f6e"/>
+    <ellipse cx="500" cy="362" rx="92" ry="16" fill="url(#res)"/>
+    <path d="M430 360c30-12 50 8 80-2s40-8 70 2" stroke="#bff3f8" stroke-width="3" fill="none" opacity=".7"/>
+    <g fill="#f2c14e"><circle cx="455" cy="364" r="2.5"/><circle cx="530" cy="356" r="2"/><circle cx="560" cy="366" r="2.5"/><circle cx="485" cy="354" r="1.8"/></g>
+    <g transform="translate(510 362)"><circle r="6" fill="#ff6b5a"/><circle cx="0" cy="-8" r="5" fill="#ff8fa0"/><circle cx="8" cy="0" r="5" fill="#ff8fa0"/><circle cx="0" cy="8" r="5" fill="#ff8fa0"/><circle cx="-8" cy="0" r="5" fill="#ff8fa0"/><circle r="3.5" fill="#f2c14e"/></g>
+    <!-- cup pouring -->
+    <path d="M560 250l40-22 22 40-40 22z" fill="#fffaf2"/>
+    <path d="M566 262l30-16 14 26-30 16z" fill="url(#res)"/>
+    <path d="M570 276c-8 20-10 50-12 84" stroke="url(#res)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <text x="500" y="420" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="14" fill="#bfe9ec">RESINA EPÓXICA</text>
+   </g>
+   <text x="320" y="420" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="14" fill="#f2c14e">VELA</text>
+  </svg>
+ </div>
+</header>
+
+<div class="strip"><div class="wrap"><span>Avenida B, Panamá: 6567-4241</span><span>Costa Verde, La Chorrera: 6599-0098</span><span>Envíos al interior por Ferguson</span></div></div>
+
+<section class="band shop" id="tienda">
+ <div class="wrap">
+  <h2>Tienda</h2>
+  <p class="lead">Elige un catálogo, busca lo que necesitas y agrégalo a tu cesto. Precios en dólares con ITBMS (7%) incluido.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Catálogo"></div>
+  <div class="bar">
+   <input id="q" type="search" placeholder="Buscar: rosa, mecha, lavanda, J-5348…" aria-label="Buscar productos">
+   <select id="sort" aria-label="Ordenar"><option value="">Orden del catálogo</option><option value="a">Precio: menor a mayor</option><option value="d">Precio: mayor a menor</option></select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Grupo"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"><p class="empty">Cargando productos…</p></div>
+  <div class="more"><button class="btn btn-t" type="button" id="more" hidden>Ver más productos</button></div>
+  <p class="note">Las imágenes son ilustraciones por tipo de producto. Para ver las fotos de cada modelo, abre los catálogos:</p>
+  <div class="cats">
+   <a href="https://canva.link/fr8jehn55pdqn2b" target="_blank" rel="noopener">Insumos</a>
+   <a href="https://canva.link/rnvrupjjso84nkv" target="_blank" rel="noopener">Moldes 3D y detalles</a>
+   <a href="https://canva.link/68nqf34d41wqcal" target="_blank" rel="noopener">Moldes plancha</a>
+   <a href="https://canva.link/mdkuw7dghci18h2" target="_blank" rel="noopener">Moldes resina (precio por WhatsApp)</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="como">
+ <div class="wrap">
+  <h2>Cómo comprar</h2>
+  <div class="steps">
+   <div class="st"><h3>Elige</h3><p>Busca en la tienda y escoge tamaño o aroma cuando aplique.</p></div>
+   <div class="st"><h3>Agrega al cesto</h3><p>Ajusta las cantidades cuando quieras desde el cesto.</p></div>
+   <div class="st"><h3>Escoge sucursal</h3><p>Avenida B en Panamá o Costa Verde en La Chorrera.</p></div>
+   <div class="st"><h3>Pide por WhatsApp</h3><p>Se abre WhatsApp con tu pedido listo; coordinamos pago y entrega.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band tiendas" id="tiendas">
+ <div class="wrap">
+  <h2>Sucursales</h2>
+  <div class="tg">
+   <div class="tc"><h3>Avenida B, Panamá</h3><p>WhatsApp <a href="https://wa.me/50765674241">6567-4241</a></p></div>
+   <div class="tc"><h3>Costa Verde, La Chorrera</h3><p>WhatsApp <a href="https://wa.me/50765990098">6599-0098</a></p></div>
+   <div class="tc"><h3>Envíos al interior</h3><p>Enviamos por transporte Ferguson.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><a class="logo" href="#inicio">Casa Potto</a><span>Avenida B, Panamá · Costa Verde, La Chorrera</span></div>
+  <div class="ct">
+   <a href="https://www.instagram.com/casapotto/">Instagram: @CasaPotto</a>
+   <a href="https://linktr.ee/casapotto">linktr.ee/casapotto</a>
+  </div>
+ </div>
+</footer>
+
+<button class="btn fab" type="button" id="fab" data-open hidden></button>
+<div id="scrim" hidden></div>
+<aside id="cart" aria-label="Cesto" aria-hidden="true">
+ <div class="ch"><h2>Mi cesto</h2><button type="button" id="close">Cerrar</button></div>
+ <div class="cb">
+  <div id="lines"></div>
+  <div class="form">
+   <div>
+    <b>¿A qué sucursal enviamos tu pedido?</b>
+    <div class="suc" role="radiogroup" aria-label="Sucursal">
+     <label><input type="radio" name="suc" id="suc1" value="50765674241" checked><span>Avenida B, Panamá<small>WhatsApp 6567-4241</small></span></label>
+     <label><input type="radio" name="suc" id="suc2" value="50765990098"><span>Costa Verde, La Chorrera<small>WhatsApp 6599-0098</small></span></label>
+    </div>
+   </div>
+   <label>Entrega
+    <select id="entrega"><option>Retiro en sucursal</option><option>Envío al interior (Ferguson)</option><option>Coordinar entrega</option></select>
+   </label>
+   <label>Tu nombre<input id="nombre" autocomplete="name"></label>
+   <label>Dirección o ciudad (si es envío)<input id="dir" autocomplete="address-level2"></label>
+   <label>Comentarios<textarea id="com" rows="2" placeholder="Colores, dudas…"></textarea></label>
+  </div>
+ </div>
+ <div class="cf">
+  <div class="tot"><span>Total</span><span id="total">$0.00</span></div>
+  <p class="warn" id="warn"></p>
+  <a class="btn btn-c" id="wa" href="https://wa.me/50765674241">Pedir por WhatsApp</a>
+  <div class="sub"><button type="button" id="copy">Copiar pedido</button><button type="button" id="empty">Vaciar cesto</button></div>
+ </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/xlsx.mini.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toFixed(2);
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let CATS=[];
+const PAGE=48;
+let P=[],byId={},cat='Moldes 3D',grp='Todo',shown=PAGE,cart={},pick={};
+try{cart=JSON.parse(localStorage.getItem('potto-cesto')||'{}')}catch(e){}
+
+/* illustrations: tray colour per catalog, cavity shape per group */
+const TRAY=new Proxy({'Moldes 3D':'#ff8fa0','Moldes detalles':'#9fd6f0','Moldes plancha':'#f2c14e'},{get:(o,k)=>o[k]||'#c9a7e8'});
+const BG=new Proxy({'Moldes 3D':'#ffe3e8','Moldes detalles':'#e1f3fb','Moldes plancha':'#fbefcc','Insumos velas':'#f7ead2','Insumos jabón':'#dcf1e4'},{get:(o,k)=>o[k]||'#efe6f7'});
+const SH={
+ flor:'<g transform="translate(50 50)">'+[0,72,144,216,288].map(a=>`<ellipse rx="9" ry="15" cy="-13" transform="rotate(${a})"/>`).join('')+'<circle r="7" fill="#fff" opacity=".5"/></g>',
+ cora:'<path d="M50 72C30 58 24 48 24 38a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 10-6 20-26 34z"/>',
+ cruz:'<path d="M44 22h12v14h14v12H56v26H44V48H30V36h14z"/>',
+ oso:'<circle cx="34" cy="34" r="9"/><circle cx="66" cy="34" r="9"/><circle cx="50" cy="52" r="22"/>',
+ hoja:'<path d="M28 72C26 46 42 28 74 26c2 30-16 48-46 46z"/>',
+ estr:'<path d="M50 22l8 18 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z"/>',
+ rect:'<rect x="26" y="32" width="48" height="36" rx="8"/>',
+ dona:'<circle cx="50" cy="50" r="22"/><circle cx="50" cy="50" r="8" fill="#fff" opacity=".7"/>',
+ letra:'<text x="50" y="66" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="46" font-weight="700">A</text>',
+ par:'<circle cx="40" cy="38" r="9"/><circle cx="60" cy="38" r="9"/><path d="M28 74c0-16 8-24 12-24s8 4 10 8c2-4 6-8 10-8s12 8 12 24z"/>',
+ vela:'<rect x="36" y="36" width="28" height="38" rx="4"/><path d="M50 18c6 8 7 12 5 16-1 2-3 3-5 3s-4-1-5-3c-2-4-1-8 5-16z"/>',
+ arbol:'<path d="M50 20l20 30H58l14 20H28l14-20H30z"/>',
+ cort:'<rect x="22" y="30" width="56" height="10" rx="5"/><path d="M30 40v26M42 40v26M54 40v26M66 40v26" stroke-width="4" stroke="currentColor"/>'
+};
+const GSH={'Flores':'flor','Flores y frutas':'flor','Religiosos':'cruz','Corazones':'cora','Corazones y postres':'cora','Animales':'oso','Animales y naturaleza':'oso','Velas y cilindros':'vela','Parejas y cuerpos':'par','Navidad':'arbol','Tabletas':'rect','Hojas y frutas':'hoja','Lazos y labios':'cora','Dulces y lazos':'dona','Dulces y frutas':'dona','Varios':'estr','Temporadas':'estr','Formas':'estr','Medidas':'rect','Barras':'rect','Letras y números':'letra','Transporte':'rect','Diseños':'estr','Individuales':'flor','Empotrados y sellos':'rect','Cortadores':'cort'};
+function mold(p){const t=TRAY[p.c],s=SH[GSH[p.g]||'rect'];
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="12" width="84" height="80" rx="16" fill="#000" opacity=".08"/><rect x="6" y="8" width="84" height="80" rx="16" fill="${t}"/><rect x="6" y="8" width="84" height="14" rx="10" fill="#fff" opacity=".25"/><g fill="#000" opacity=".22" color="#000" transform="translate(-2 -2)">${s}</g></svg>`}
+function supply(p){const g=p.g;
+ if(/Ceras|Materia/.test(g))return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 46l32-16 32 16v28L50 90 18 74z" fill="#f2c14e"/><path d="M18 46l32 16 32-16-32-16z" fill="#f8dc8c"/><path d="M50 62v28l32-16V46z" fill="#d9a535"/></svg>`;
+ if(/Mechas/.test(g))return `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"><path d="M30 20v62M50 14v68M70 20v62"/></g><g fill="#9aa5a6"><rect x="22" y="80" width="16" height="6" rx="2"/><rect x="42" y="80" width="16" height="6" rx="2"/><rect x="62" y="80" width="16" height="6" rx="2"/></g></svg>`;
+ if(/Herramientas|Accesorios/.test(g))return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="54" width="68" height="30" rx="8" fill="#0f5c63"/><rect x="26" y="62" width="30" height="14" rx="3" fill="#bfe9ec"/><circle cx="70" cy="69" r="6" fill="#f2c14e"/><path d="M50 16l6 34h-12z" fill="#9aa5a6"/></svg>`;
+ if(/Arcillas|Pigmentos/.test(g))return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="40" width="56" height="46" rx="10" fill="#ff8fa0"/><rect x="26" y="30" width="48" height="14" rx="5" fill="#fff"/><circle cx="40" cy="62" r="8" fill="#fff" opacity=".6"/><circle cx="60" cy="68" r="6" fill="#fff" opacity=".4"/></svg>`;
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="40" y="10" width="20" height="14" rx="3" fill="#10292b"/><path d="M38 24h24v10c12 6 16 14 16 24v26a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V58c0-10 4-18 16-24z" fill="${g==='Fragancias'?'#b46ad6':'#d9822b'}"/><rect x="30" y="54" width="40" height="22" rx="4" fill="#fffaf2"/><rect x="30" y="40" width="6" height="40" rx="3" fill="#fff" opacity=".35"/></svg>`}
+const art=p=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:(p.c.startsWith('Moldes')?mold(p):supply(p));
+
+function key(p,v,o){return p.id+'|'+v+'|'+(o||'')}
+function save(){try{localStorage.setItem('potto-cesto',JSON.stringify(cart))}catch(e){}}
+function inCart(id){return Object.keys(cart).filter(k=>k.startsWith(id+'|')).reduce((s,k)=>s+cart[k],0)}
+
+function tabs(){$('tabs').innerHTML=CATS.map(c=>`<button class="tab" type="button" data-cat="${c}" aria-pressed="${c===cat}">${c}<small>${P.filter(p=>p.c===c).length}</small></button>`).join('')}
+function list(){
+ const q=norm($('q').value.trim());
+ let L=q?P.filter(p=>norm(p.n+' '+p.d+' '+p.g+' '+p.c+' '+(p.o||[]).join(' ')).includes(q)):P.filter(p=>p.c===cat&&(grp==='Todo'||p.g===grp));
+ const s=$('sort').value;if(s)L=[...L].sort((a,b)=>(a.v[0][1]-b.v[0][1])*(s==='a'?1:-1));
+ return L}
+function render(){
+ const q=$('q').value.trim();
+ document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.cat===cat));
+ const G=[...new Set(P.filter(p=>p.c===cat).map(p=>p.g))];
+ $('chips').hidden=!!q;
+ $('chips').innerHTML=['Todo',...G].map(g=>`<button class="chip" type="button" data-g="${esc(g)}" aria-pressed="${g===grp}">${esc(g)}</button>`).join('');
+ const L=list();
+ $('count').textContent=q?`${L.length} resultado${L.length===1?'':'s'} para “${q}” en todos los catálogos`:`${L.length} producto${L.length===1?'':'s'}`;
+ $('grid').innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<p class="empty">No encontramos ese producto. Prueba otra palabra o escríbenos por WhatsApp.</p>';
+ $('more').hidden=L.length<=shown;
+}
+function card(p){
+ const sel=pick[p.id]||{v:0,o:p.o?p.o[0]:''};const n=inCart(p.id);
+ const vs=p.v.length>1?`<select data-v="${p.id}" aria-label="Tamaño de ${esc(p.n)}">${p.v.map((x,i)=>`<option value="${i}"${i==sel.v?' selected':''}>${esc(x[0])} · ${money(x[1])}</option>`).join('')}</select>`:(p.v[0][0]?`<small>${esc(p.v[0][0])}</small>`:'');
+ const os=p.o?`<select data-o="${p.id}" aria-label="Opción de ${esc(p.n)}">${p.o.map(o=>`<option${o===sel.o?' selected':''}>${esc(o)}</option>`).join('')}</select>`:'';
+ return `<article class="p"><div class="im" style="background:${BG[p.c]}">${art(p)}<span class="tag">${esc(p.g)}</span></div><div class="bd"><h3>${esc(p.n)}</h3>${p.d?`<small>${esc(p.d)}</small>`:''}${os}${vs}<div class="row"><span class="pr">${money(p.v[sel.v][1])}</span><button class="add${n?' in':''}" type="button" data-add="${p.id}" aria-label="Agregar ${esc(p.n)} al cesto">${n?'Agregar (+'+n+')':'Agregar'}</button></div></div></article>`}
+
+function lines(){
+ return Object.entries(cart).filter(([k,q])=>q>0&&byId[k.split('|')[0]]).map(([k,q])=>{const [id,v,o]=k.split('|');const p=byId[id];const vv=p.v[+v]||p.v[0];return {k,p,q,vl:vv[0],pr:vv[1],o}})}
+function cartUI(){
+ const L=lines();let tot=0,n=0;L.forEach(l=>{tot+=l.pr*l.q;n+=l.q});
+ $('nCart').textContent=n;$('total').textContent=money(tot);
+ $('fab').hidden=!n||$('cart').classList.contains('open');$('fab').textContent=`Ver cesto · ${n} artículo${n===1?'':'s'} · ${money(tot)}`;
+ $('lines').innerHTML=L.length?L.map(l=>`<div class="li"><div class="th" style="background:${BG[l.p.c]}">${art(l.p)}</div><div><b>${esc(l.p.n)}</b><small>${esc([l.p.c,l.p.o?'':l.p.d,l.vl,l.o].filter(Boolean).join(' · '))}</small><small>${money(l.pr)} c/u</small></div><div><div class="qty"><button type="button" data-dec="${esc(l.k)}" aria-label="Quitar uno">−</button><b>${l.q}</b><button type="button" data-inc="${esc(l.k)}" aria-label="Agregar uno">+</button></div><div class="lt">${money(l.pr*l.q)}</div></div></div>`).join(''):'<p class="empty">Tu cesto está vacío. Agrega productos desde la tienda.</p>';
+ const suc=document.querySelector('[name=suc]:checked');
+ $('wa').href='https://wa.me/'+suc.value+'?text='+encodeURIComponent(msg(L,tot));
+ $('wa').setAttribute('aria-disabled',!L.length);
+ save();
+}
+function msg(L,tot){
+ const suc=document.querySelector('[name=suc]:checked').closest('label').querySelector('span').firstChild.textContent.trim();
+ const v=i=>$(i).value.trim();
+ return `Hola Casa Potto, quiero hacer este pedido (sucursal ${suc}):\n\n`+
+  L.map(l=>`• ${l.q} × ${l.p.n}${(x=>x.length?' ('+x.join(', ')+')':'')([l.p.o?'':l.p.d,l.vl,l.o].filter(Boolean))} – ${money(l.pr*l.q)}`).join('\n')+
+  `\n\nTotal: ${money(tot)} (ITBMS incluido)\nEntrega: ${v('entrega')}`+(v('nombre')?`\nNombre: ${v('nombre')}`:'')+(v('dir')?`\nDirección: ${v('dir')}`:'')+(v('com')?`\nComentarios: ${v('com')}`:'');
+}
+let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1800)}
+function openCart(o){$('cart').classList.toggle('open',o);$('cart').setAttribute('aria-hidden',!o);$('scrim').hidden=!o;cartUI();if(o)$('close').focus()}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.cat){cat=t.dataset.cat;grp='Todo';shown=PAGE;$('q').value='';render()}
+ else if(t.dataset.g){grp=t.dataset.g;shown=PAGE;render()}
+ else if(t.dataset.add){const p=byId[t.dataset.add];const s=pick[p.id]||{v:0,o:p.o?p.o[0]:''};const k=key(p,s.v,s.o);cart[k]=(cart[k]||0)+1;cartUI();render();toast(`${p.n} agregado al cesto`)}
+ else if(t.dataset.inc){cart[t.dataset.inc]++;cartUI();render()}
+ else if(t.dataset.dec){if(--cart[t.dataset.dec]<=0)delete cart[t.dataset.dec];cartUI();render()}
+ else if(t.hasAttribute('data-open')){openCart(true)}
+ else if(t.id==='close'){openCart(false)}
+ else if(t.id==='more'){shown+=PAGE;render()}
+ else if(t.id==='empty'){if(lines().length){cart={};cartUI();render();toast('Cesto vacío')}}
+ else if(t.id==='copy'){const L=lines();if(!L.length){$('warn').textContent='Agrega productos primero.';return}let tot=L.reduce((s,l)=>s+l.pr*l.q,0);navigator.clipboard.writeText(msg(L,tot)).then(()=>toast('Pedido copiado'),()=>toast('No se pudo copiar'))}
+ else if(t.id==='wa'){if(!lines().length){e.preventDefault();$('warn').textContent='Tu cesto está vacío.'}else $('warn').textContent=''}
+});
+$('scrim').addEventListener('click',()=>openCart(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cart').classList.contains('open'))openCart(false)});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.v){const p=byId[t.dataset.v];pick[p.id]={...(pick[p.id]||{o:p.o?p.o[0]:''}),v:+t.value};t.closest('.p').querySelector('.pr').textContent=money(p.v[+t.value][1])}
+ if(t.dataset.o){const p=byId[t.dataset.o];pick[p.id]={...(pick[p.id]||{v:0}),o:t.value}}
+ if(t.name==='suc'||t.id==='entrega')cartUI();
+ if(t.id==='sort'){shown=PAGE;render()}
+});
+['nombre','dir','com'].forEach(i=>$(i).addEventListener('input',cartUI));
+$('q').addEventListener('input',()=>{shown=PAGE;render()});
+addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Catálogo:p.c,Grupo:p.g,Producto:p.n,Detalle:p.d,Opciones:p.v.map(v=>(v[0]?v[0]+': ':'')+money(v[1])).join(' / ')}))));
+
+const num=x=>typeof x==='number'?x:parseFloat(String(x).replace(/[^0-9.,]/g,'').replace(',','.'));
+function fromSheet(buf){
+ const wb=XLSX.read(buf,{type:'array'});const ws=wb.Sheets['Productos']||wb.Sheets[wb.SheetNames[0]];
+ return XLSX.utils.sheet_to_json(ws,{defval:''}).map(r=>{const t=k=>String(r[k]??'').trim();
+  if(/^no$/i.test(t('Activo'))||!t('Producto')||!t('ID'))return null;
+  const v=[1,2,3].map(i=>[t('Tamaño '+i),num(r['Precio '+i])]).filter(x=>x[1]>0);if(!v.length)return null;
+  const f=t('Foto'),o=t('Opciones').split('|').map(x=>x.trim()).filter(Boolean);
+  return {id:t('ID'),c:t('Catálogo')||'Otros',g:t('Grupo')||'Otros',n:t('Producto'),d:t('Detalle'),v,...(o.length?{o}:{}),...(f?{img:/^https?:/.test(f)?f:'fotos/'+f}:{})}}).filter(Boolean)}
+const load=()=>fetch('productos.xlsx',{cache:'no-cache'}).then(r=>{if(!r.ok||!self.XLSX)throw 0;return r.arrayBuffer()}).then(fromSheet).catch(()=>fetch('products.json').then(r=>r.json()));
+load().then(d=>{if(!d.length)throw 0;P=d;CATS=[...new Set(P.map(p=>p.c))];if(!CATS.includes(cat))cat=CATS[0];P.forEach(p=>byId[p.id]=p);tabs();render();cartUI()}).catch(()=>{$('grid').innerHTML='<p class="empty">No se pudieron cargar los productos. Recarga la página.</p>'});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
