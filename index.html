@@ -365,7 +365,10 @@ function supply(p){const g=p.g;
  if(/Herramientas|Accesorios/.test(g))return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="54" width="68" height="30" rx="8" fill="#0f5c63"/><rect x="26" y="62" width="30" height="14" rx="3" fill="#bfe9ec"/><circle cx="70" cy="69" r="6" fill="#f2c14e"/><path d="M50 16l6 34h-12z" fill="#9aa5a6"/></svg>`;
  if(/Arcillas|Pigmentos/.test(g))return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="40" width="56" height="46" rx="10" fill="#ff8fa0"/><rect x="26" y="30" width="48" height="14" rx="5" fill="#fff"/><circle cx="40" cy="62" r="8" fill="#fff" opacity=".6"/><circle cx="60" cy="68" r="6" fill="#fff" opacity=".4"/></svg>`;
  return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="40" y="10" width="20" height="14" rx="3" fill="#10292b"/><path d="M38 24h24v10c12 6 16 14 16 24v26a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V58c0-10 4-18 16-24z" fill="${g==='Fragancias'?'#b46ad6':'#d9822b'}"/><rect x="30" y="54" width="40" height="22" rx="4" fill="#fffaf2"/><rect x="30" y="40" width="6" height="40" rx="3" fill="#fff" opacity=".35"/></svg>`}
-const art=p=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:(p.c.startsWith('Moldes')?mold(p):supply(p));
+const draw=p=>p.c.startsWith('Moldes')?mold(p):supply(p);
+const art=p=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy" data-id="${esc(p.id)}">`:draw(p);
+// si una foto no carga, mostrar el dibujo del producto en su lugar
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.id&&byId[i.dataset.id]){const w=document.createElement('div');w.innerHTML=draw(byId[i.dataset.id]);i.replaceWith(...w.childNodes)}},true);
 
 function key(p,v,o){return p.id+'|'+v+'|'+(o||'')}
 function save(){try{localStorage.setItem('potto-cesto',JSON.stringify(cart))}catch(e){}}
