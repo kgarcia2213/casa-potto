@@ -49,7 +49,9 @@ nav ul a:hover{background:rgba(255,255,255,.12)}
 .flame{transform-origin:50% 100%;animation:fl 1.6s ease-in-out infinite alternate}
 @keyframes fl{to{transform:scale(.9,1.08) rotate(3deg)}}
 .strip{background:var(--wax);color:#10292b;padding:14px max(5vw,16px)}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-weight:700}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-weight:700}
+.strip span{display:inline-flex;align-items:center;gap:8px}.strip i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#10292b;color:var(--wax);display:inline-grid;place-items:center;font-size:13px;flex:none}
+@media(max-width:720px){.strip .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:14px}.strip span:first-child{grid-column:1/-1}}
 .shop{background:var(--alt)}
 .tabs,.chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 8px}
 @media(max-width:720px){.tabs,.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}.tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}}
@@ -70,7 +72,7 @@ nav ul a:hover{background:rgba(255,255,255,.12)}
 .p .tag{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.88);color:#10292b;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
 .p .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .p h3{font-size:18px;margin:0}
-.p small{color:var(--soft);font-size:13.5px;line-height:1.35}
+.p small{color:var(--soft);font-size:14.5px;line-height:1.35}
 .p select{min-height:40px;padding:6px 10px;font-size:15px;border-radius:12px}
 .p .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px;padding-top:4px}
 .pr{font-family:Fredoka,sans-serif;font-size:22px;font-weight:600;color:var(--price)}
@@ -119,6 +121,7 @@ footer a{color:#fff}footer .ct{display:grid;gap:4px}
 .form label{font-weight:700;display:grid;gap:5px;font-size:15px}
 .map{display:block;width:100%;height:220px;border:0;border-radius:14px;margin:10px 0 4px;background:#e9e2d4}
 .ir{font-weight:700}
+.faq{display:grid;gap:10px;margin-top:20px;max-width:780px}.faq details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:0 18px}.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-family:Fredoka,sans-serif;font-size:24px;line-height:1;color:var(--coral)}.faq details[open] summary::after{content:"–"}.faq p{margin:0 0 16px;color:var(--soft)}
 .pay{margin:0;font-size:14px;color:var(--soft);font-weight:400}
 .suc{display:grid;gap:8px}
 .suc label{display:flex;gap:10px;align-items:flex-start;font-weight:600;border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:var(--card)}
@@ -148,6 +151,7 @@ body:has(#cart.open) .toast{bottom:auto;top:84px}
    <li><a href="#tienda">Tienda</a></li>
    <li><a href="#como">Cómo comprar</a></li>
    <li><a href="#tiendas">Sucursales</a></li>
+   <li><a href="#preguntas">Preguntas</a></li>
   </ul>
   <button id="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">☰</button>
   <button class="cart-b" type="button" data-open aria-label="Abrir cesto">Cesto <b id="nCart">0</b></button>
@@ -158,7 +162,7 @@ body:has(#cart.open) .toast{bottom:auto;top:84px}
  <div class="wrap">
   <div>
    <h1>Todo para crear con tus manos</h1>
-   <p>Moldes de silicona, ceras, mechas, fragancias e insumos para jabón. Arma tu cesto y pídelo por WhatsApp a la sucursal que prefieras.</p>
+   <p>Potes, envases, moldes de silicona y resina, ceras, mechas e insumos para jabón y velas. Arma tu cesto y pídelo por WhatsApp a la sucursal que prefieras.</p>
    <div class="cta">
     <a class="btn btn-c" href="#tienda">Ir a la tienda</a>
     <button class="btn btn-w" type="button" data-open>Ver mi cesto</button>
@@ -250,7 +254,7 @@ body:has(#cart.open) .toast{bottom:auto;top:84px}
  </div>
 </header>
 
-<div class="strip"><div class="wrap"><span>Avenida B, Panamá: 6567-4241</span><span>Costa Verde, La Chorrera: 6599-0098</span><span>Pago con Yappy o efectivo</span><span>Envíos al interior por Ferguson</span></div></div>
+<div class="strip"><div class="wrap"><span><i aria-hidden="true">★</i><b id="nprod">+800</b>&nbsp;productos</span><span><i aria-hidden="true">♥</i>+23 mil seguidores en Instagram</span><span><i aria-hidden="true">⌂</i>2 sucursales en Panamá</span><span><i aria-hidden="true">✓</i>Pago con Yappy o efectivo</span><span><i aria-hidden="true">➜</i>Envíos al interior por Ferguson</span></div></div>
 
 <section class="band shop" id="tienda">
  <div class="wrap">
@@ -287,6 +291,20 @@ body:has(#cart.open) .toast{bottom:auto;top:84px}
    <div class="tc"><h3>Avenida B, Panamá</h3><p>Avenida B, Santa Ana, planta baja del Casco Parking, Ciudad de Panamá</p><p>Lunes a sábado, 8:30 am a 5:00 pm</p><p>WhatsApp <a href="https://wa.me/50765674241">6567-4241</a></p><iframe class="map" title="Mapa de Avenida B, Panamá" src="https://www.google.com/maps?q=Casco%20Parking%2C%20Avenida%20B%2C%20Santa%20Ana%2C%20Panam%C3%A1&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><p><a class="ir" href="https://www.google.com/maps/search/?api=1&amp;query=Casco%20Parking%2C%20Avenida%20B%2C%20Santa%20Ana%2C%20Panam%C3%A1" target="_blank" rel="noopener">Cómo llegar →</a></p></div>
    <div class="tc"><h3>Costa Verde, La Chorrera</h3><p>Green Plaza, Costa Verde, frente a Metales S.A., La Chorrera</p><p>Lunes a sábado, 8:30 am a 5:00 pm</p><p>WhatsApp <a href="https://wa.me/50765990098">6599-0098</a></p><iframe class="map" title="Mapa de Costa Verde, La Chorrera" src="https://www.google.com/maps?q=Green%20Plaza%2C%20Costa%20Verde%2C%20La%20Chorrera%2C%20Panam%C3%A1&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><p><a class="ir" href="https://www.google.com/maps/search/?api=1&amp;query=Green%20Plaza%2C%20Costa%20Verde%2C%20La%20Chorrera%2C%20Panam%C3%A1" target="_blank" rel="noopener">Cómo llegar →</a></p></div>
    <div class="tc"><h3>Envíos al interior</h3><p>Enviamos por transporte Ferguson. El costo depende del destino; te lo confirmamos por WhatsApp.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="preguntas">
+ <div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq">
+   <details><summary>¿Cómo hago un pedido?</summary><p>Agrega los productos a tu cesto, escoge la sucursal y toca «Pedir por WhatsApp». Se abre WhatsApp con tu pedido escrito; solo tienes que enviarlo y te respondemos para confirmar.</p></details>
+   <details><summary>¿Qué formas de pago aceptan?</summary><p>Yappy o efectivo.</p></details>
+   <details><summary>¿Hacen envíos al interior?</summary><p>Sí, enviamos por transporte Ferguson. El costo depende del destino y te lo confirmamos por WhatsApp antes de enviar.</p></details>
+   <details><summary>¿Los precios incluyen ITBMS?</summary><p>Sí. Todos los precios de la tienda están en dólares e incluyen el 7% de ITBMS.</p></details>
+   <details><summary>¿Puedo retirar en la tienda?</summary><p>Sí, en Avenida B (Santa Ana, Ciudad de Panamá) o en Costa Verde (La Chorrera). Elige la sucursal en tu cesto.</p></details>
+   <details><summary>¿Cuál es el horario?</summary><p>Lunes a sábado, de 8:30 am a 5:00 pm, en las dos sucursales.</p></details>
   </div>
  </div>
 </section>
@@ -399,18 +417,19 @@ function render(){
  $('grid').innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<p class="empty">No encontramos ese producto. Prueba otra palabra o escríbenos por WhatsApp.</p>';
  $('more').hidden=L.length<=shown;
 }
+let justAdded=null,ja;
 function card(p){
  const sel=pick[p.id]||{v:0,o:p.o?p.o[0]:''};const n=inCart(p.id);
  const vs=p.v.length>1?`<select data-v="${p.id}" aria-label="Tamaño de ${esc(p.n)}">${p.v.map((x,i)=>`<option value="${i}"${i==sel.v?' selected':''}>${esc(x[0])} · ${money(x[1])}</option>`).join('')}</select>`:(p.v[0][0]?`<small>${esc(p.v[0][0])}</small>`:'');
  const os=p.o?`<select data-o="${p.id}" aria-label="Opción de ${esc(p.n)}">${p.o.map(o=>`<option${o===sel.o?' selected':''}>${esc(o)}</option>`).join('')}</select>`:'';
- return `<article class="p"><div class="im" style="background:${BG[p.c]}">${art(p)}<span class="tag">${esc(p.g)}</span></div><div class="bd"><h3>${esc(p.n)}</h3>${p.d?`<small>${esc(p.d)}</small>`:''}${os}${vs}<div class="row"><span class="pr">${money(p.v[sel.v][1])}</span><button class="add${n?' in':''}" type="button" data-add="${p.id}" aria-label="Agregar ${esc(p.n)} al cesto">${n?'Agregar (+'+n+')':'Agregar'}</button></div></div></article>`}
+ return `<article class="p"><div class="im" style="background:${BG[p.c]}">${art(p)}<span class="tag">${esc(p.g)}</span></div><div class="bd"><h3>${esc(p.n)}</h3>${p.d?`<small>${esc(p.d)}</small>`:''}${os}${vs}<div class="row"><span class="pr">${money(p.v[sel.v][1])}</span><button class="add${n?' in':''}" type="button" data-add="${p.id}" aria-label="Agregar ${esc(p.n)} al cesto">${justAdded===p.id?'✓ Agregado':n?'Agregar (+'+n+')':'Agregar'}</button></div></div></article>`}
 
 function lines(){
  return Object.entries(cart).filter(([k,q])=>q>0&&byId[k.split('|')[0]]).map(([k,q])=>{const [id,v,o]=k.split('|');const p=byId[id];const vv=p.v[+v]||p.v[0];return {k,p,q,vl:vv[0],pr:vv[1],o}})}
 function cartUI(){
  const L=lines();let tot=0,n=0;L.forEach(l=>{tot+=l.pr*l.q;n+=l.q});
  $('nCart').textContent=n;$('total').textContent=money(tot);
- $('fab').hidden=!n||$('cart').classList.contains('open');$('fab').textContent=`Ver cesto · ${n} artículo${n===1?'':'s'} · ${money(tot)}`;
+ $('fab').hidden=!n||$('cart').classList.contains('open');$('fab').textContent=`Ver cesto · ${n} artículo${n===1?'':'s'} · ${money(tot)}`;$('wa').textContent=n?`Pedir por WhatsApp · ${money(tot)}`:'Pedir por WhatsApp';
  $('lines').innerHTML=L.length?L.map(l=>`<div class="li"><div class="th" style="background:${BG[l.p.c]}">${art(l.p)}</div><div><b>${esc(l.p.n)}</b><small>${esc([l.p.c,l.p.o?'':det(l.p.d),l.vl,l.o].filter(Boolean).join(' · '))}</small><small>${money(l.pr)} c/u</small></div><div><div class="qty"><button type="button" data-dec="${esc(l.k)}" aria-label="Quitar uno">−</button><b>${l.q}</b><button type="button" data-inc="${esc(l.k)}" aria-label="Agregar uno">+</button></div><div class="lt">${money(l.pr*l.q)}</div></div></div>`).join(''):'<p class="empty">Tu cesto está vacío. Agrega productos desde la tienda.</p>';
  const suc=document.querySelector('[name=suc]:checked');
  $('wa').href='https://wa.me/'+suc.value+'?text='+encodeURIComponent(msg(L,tot));
@@ -435,7 +454,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button,a');if(!t)return;
  if(t.dataset.cat){cat=t.dataset.cat;grp='Todo';shown=PAGE;$('q').value='';render()}
  else if(t.dataset.g){grp=t.dataset.g;shown=PAGE;render()}
- else if(t.dataset.add){const p=byId[t.dataset.add];const s=pick[p.id]||{v:0,o:p.o?p.o[0]:''};const k=key(p,s.v,s.o);cart[k]=(cart[k]||0)+1;cartUI();render();toast(`${p.n} agregado al cesto`)}
+ else if(t.dataset.add){const p=byId[t.dataset.add];const s=pick[p.id]||{v:0,o:p.o?p.o[0]:''};const k=key(p,s.v,s.o);cart[k]=(cart[k]||0)+1;justAdded=p.id;cartUI();render();toast(`${p.n} agregado al cesto`);clearTimeout(ja);ja=setTimeout(()=>{justAdded=null;render()},1200)}
  else if(t.dataset.inc){cart[t.dataset.inc]++;cartUI();render()}
  else if(t.dataset.dec){if(--cart[t.dataset.dec]<=0)delete cart[t.dataset.dec];cartUI();render()}
  else if(t.id==='menu'){const o=!$('navlinks').classList.contains('open');$('navlinks').classList.toggle('open',o);t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';t.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')}
@@ -469,7 +488,7 @@ function fromSheet(buf){
   const f=t('Foto'),o=t('Opciones').split('|').map(x=>x.trim()).filter(Boolean);
   return {id:t('ID'),c:t('Catálogo')||'Otros',g:t('Grupo')||'Otros',n:t('Producto'),d:t('Detalle'),v,...(o.length?{o}:{}),...(f?{img:/^https?:/.test(f)?f:'fotos/'+f}:{})}}).filter(Boolean)}
 const load=()=>fetch('productos.xlsx',{cache:'no-cache'}).then(r=>{if(!r.ok||!self.XLSX)throw 0;return r.arrayBuffer()}).then(fromSheet).catch(()=>fetch('products.json').then(r=>r.json()));
-load().then(d=>{if(!d.length)throw 0;P=d;const ORD=['Moldes 3D','Moldes detalles','Moldes plancha','Moldes resina','Envases','Insumos velas','Insumos jabón'];CATS=[...new Set(P.map(p=>p.c))].sort((a,b)=>((ORD.indexOf(a)+1)||99)-((ORD.indexOf(b)+1)||99));if(!CATS.includes(cat))cat=CATS[0];P.forEach(p=>byId[p.id]=p);tabs();render();cartUI()}).catch(()=>{$('grid').innerHTML='<p class="empty">No se pudieron cargar los productos. Recarga la página.</p>'});
+load().then(d=>{if(!d.length)throw 0;P=d;const ORD=['Moldes 3D','Moldes detalles','Moldes plancha','Moldes resina','Envases','Insumos velas','Insumos jabón'];CATS=[...new Set(P.map(p=>p.c))].sort((a,b)=>((ORD.indexOf(a)+1)||99)-((ORD.indexOf(b)+1)||99));if(!CATS.includes(cat))cat=CATS[0];P.forEach(p=>byId[p.id]=p);tabs();render();cartUI();$('nprod').textContent='+'+Math.floor(P.length/100)*100}).catch(()=>{$('grid').innerHTML='<p class="empty">No se pudieron cargar los productos. Recarga la página.</p>'});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
